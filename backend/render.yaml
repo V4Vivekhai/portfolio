@@ -1,0 +1,18 @@
+# Render Blueprint — Render auto-detects this file when you connect the repo.
+# Root Directory in Render dashboard must be set to: backend
+
+services:
+  - type: web
+    name: vivek-portfolio-backend
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: MONGODB_URI
+        sync: false       # paste your real value in Render dashboard, not here
+      - key: DB_NAME
+        value: portfolio_db
+      - key: ALLOWED_ORIGINS
+        sync: false       # paste your real Vercel URL in Render dashboard
